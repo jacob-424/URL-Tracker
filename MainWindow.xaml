@@ -8,13 +8,15 @@
         Title="Tracker" 
         Height="260" 
         Width="260" Background="{x:Null}" 
-        MouseLeftButtonDown="dragClick" 
+        MouseLeftButtonDown="dragClick"
         WindowStyle="None" 
         AllowsTransparency="True" ResizeMode="CanResize" Opacity="0.95">
 
     <Border CornerRadius="12" Background="#FF3B1E46" BorderBrush="Gray" BorderThickness="0.3" Padding="0">
         <Grid>
-            <Border Name="Top" Height="30" HorizontalAlignment="Stretch" VerticalAlignment="Top"/>
+
+            <!-- Top border for dragging window -->
+                <Border Name="Top" Height="30" HorizontalAlignment="Stretch" VerticalAlignment="Top"/>
         </Grid>
 
     </Border>
