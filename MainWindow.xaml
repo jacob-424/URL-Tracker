@@ -1,0 +1,21 @@
+﻿<Window x:Class="Tracker.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Tracker"
+        mc:Ignorable="d"
+        Title="Tracker" 
+        Height="260" 
+        Width="260" Background="{x:Null}" 
+        MouseLeftButtonDown="dragClick" 
+        WindowStyle="None" 
+        AllowsTransparency="True" ResizeMode="CanResize" Opacity="0.95">
+
+    <Border CornerRadius="12" Background="#FF3B1E46" BorderBrush="Gray" BorderThickness="0.3" Padding="0">
+        <Grid>
+            <Border Name="Top" Height="30" HorizontalAlignment="Stretch" VerticalAlignment="Top"/>
+        </Grid>
+
+    </Border>
+</Window>
