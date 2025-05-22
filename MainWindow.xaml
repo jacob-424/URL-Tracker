@@ -16,8 +16,22 @@
         <Grid>
 
             <!-- Top border for dragging window -->
-                <Border Name="Top" Height="30" HorizontalAlignment="Stretch" VerticalAlignment="Top"/>
-        </Grid>
+            <Border Name="Top" Height="30" HorizontalAlignment="Stretch" VerticalAlignment="Top"/>
 
+            <Label Content="Link" Margin="25" VerticalAlignment="Top" HorizontalAlignment="Left" Foreground="White" />
+            <TextBox Text="{Binding UrlText}" Height="30" Width="200" Margin="25, 50" VerticalAlignment="Top" HorizontalAlignment="left" BorderThickness="1" BorderBrush="Gray"/>
+
+            <Button Height="30" Width="70" Command="{Binding AddToListCommand}" Content="Add" Margin="25, 90" VerticalAlignment="Top" HorizontalAlignment="Left" BorderThickness="1" BorderBrush="Gray"/>
+
+            <ListView Name="Links" ItemsSource="{Binding Links}" BorderBrush="Gray" Margin="25, 140, 35, 10" Padding="0">
+                <ListView.View>
+                    <GridView>
+                        <GridViewColumn Header="Links" DisplayMemberBinding="{Binding Url}"/>
+                    </GridView>
+                </ListView.View>
+            </ListView>
+
+        </Grid>
     </Border>
+    
 </Window>

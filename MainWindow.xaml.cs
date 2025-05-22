@@ -17,9 +17,14 @@ namespace Tracker;
 /// </summary>
 public partial class MainWindow : Window
 {
+    
     public MainWindow()
     {
         InitializeComponent();
+
+        MainViewModel mainViewModel = new MainViewModel();
+        // Sets default object for data binding
+        this.DataContext = mainViewModel;
 
         // WindowChrome is needed for window resizing
         var chrome = new WindowChrome
@@ -38,16 +43,9 @@ public partial class MainWindow : Window
     {
         Point mousePos = e.GetPosition(Top); // Current mouse pos relative to the top border
         
-        // Video said it needed to be in try catch block
-        try
-        {
-            // Check if the mouse is within the top border
-            if (mousePos.X >= 0 && mousePos.X <= Top.ActualWidth && mousePos.Y >= 0 && mousePos.Y <= Top.ActualHeight) {
-                DragMove();
-            }
-        }
-        catch (Exception) { 
-            
+        // Check if the mouse is within the top border
+        if (mousePos.X >= 0 && mousePos.X <= Top.ActualWidth && mousePos.Y >= 0 && mousePos.Y <= Top.ActualHeight) {
+            DragMove();
         }
     }
 }
