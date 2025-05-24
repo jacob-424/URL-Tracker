@@ -7,7 +7,7 @@
         mc:Ignorable="d"
         Title="Tracker" 
         Height="260" 
-        Width="260" Background="{x:Null}" 
+        Width="360" Background="{x:Null}" 
         MouseLeftButtonDown="dragClick"
         WindowStyle="None" 
         AllowsTransparency="True" ResizeMode="CanResize" Opacity="0.95">
@@ -15,21 +15,46 @@
     <Border CornerRadius="12" Background="#FF3B1E46" BorderBrush="Gray" BorderThickness="0.3" Padding="0">
         <Grid>
 
+            <Grid.RowDefinitions>
+                <RowDefinition Height="30"/>
+                <RowDefinition />
+            </Grid.RowDefinitions>
+
             <!-- Top border for dragging window -->
-            <Border Name="Top" Height="30" HorizontalAlignment="Stretch" VerticalAlignment="Top"/>
+            <Border Name="Top" Grid.Row="0" Height="30" HorizontalAlignment="Stretch" VerticalAlignment="Top"/>
 
-            <Label Content="Link" Margin="25" VerticalAlignment="Top" HorizontalAlignment="Left" Foreground="White" />
-            <TextBox Text="{Binding UrlText}" Height="30" Width="200" Margin="25, 50" VerticalAlignment="Top" HorizontalAlignment="left" BorderThickness="1" BorderBrush="Gray"/>
+            <Label Content="Link" Margin="15,0" VerticalAlignment="Top" HorizontalAlignment="Left" Foreground="White" />
+            
+            <Grid Grid.Row="1">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="40" />
+                    <RowDefinition Height="40" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
 
-            <Button Height="30" Width="70" Command="{Binding AddToListCommand}" Content="Add" Margin="25, 90" VerticalAlignment="Top" HorizontalAlignment="Left" BorderThickness="1" BorderBrush="Gray"/>
+                <Grid Grid.Row="0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="180" />
+                        <ColumnDefinition Width="180" />
+                    </Grid.ColumnDefinitions>
 
-            <ListView Name="Links" ItemsSource="{Binding Links}" BorderBrush="Gray" Margin="25, 140, 35, 10" Padding="0">
-                <ListView.View>
-                    <GridView>
-                        <GridViewColumn Header="Links" DisplayMemberBinding="{Binding Url}"/>
-                    </GridView>
-                </ListView.View>
-            </ListView>
+                    <TextBox Grid.Column="0" Text="{Binding UrlText}" Height="30" Width="157.5" Margin="15,0" VerticalAlignment="Top" HorizontalAlignment="left" BorderThickness="1" BorderBrush="Gray"/>
+                    <TextBox Grid.Column="1" Text="{Binding TimeStampText}" Height="30" Width="157.5" VerticalAlignment="Top" HorizontalAlignment="left" BorderThickness="1" BorderBrush="Gray"/>
+                </Grid>
+
+                <Button Grid.Row="1" Height="30" Width="70" Margin="15,0" Command="{Binding AddToListCommand}" Content="Add" VerticalAlignment="Top" HorizontalAlignment="Left" BorderThickness="1" BorderBrush="Gray"/>
+
+                <ListView Grid.Row="2" Name="Links" Margin="15" ItemsSource="{Binding Links}" BorderBrush="Gray" Padding="0">
+                    <ListView.View>
+                        <GridView>
+                            <GridViewColumn Header="Links" DisplayMemberBinding="{Binding Url}"/>
+                        </GridView>
+                    </ListView.View>
+                </ListView>
+
+
+
+            </Grid>
 
         </Grid>
     </Border>
