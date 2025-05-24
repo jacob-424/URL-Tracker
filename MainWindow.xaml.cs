@@ -36,6 +36,13 @@ public partial class MainWindow : Window
             UseAeroCaptionButtons = false
         };
         WindowChrome.SetWindowChrome(this, chrome);
+
+        // Display an error if duplicate link
+        // TODO: Learn events and event subscription and lambdas
+        mainViewModel.DuplicatedLink += message =>
+        {
+            MessageBox.Show(message);
+        };
     }
 
     // Clicking and dragging to move window

@@ -5,6 +5,7 @@ using System.Collections.ObjectModel;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows;
 using System.Windows.Input;
 using Tracker.Commands;
 using Tracker.Models;
@@ -16,11 +17,9 @@ namespace Tracker
         // Creates a new reference to the collection of links so it can be binded to the ListView
         public ObservableCollection<Link> Links { get; } = LinkTracker.GetLinks();
 
-        // Command for adding a new link to the ListView
-        public ICommand AddToListCommand { get; set; }
-
-        // Binds to the link text box
-        public string? UrlText { get; set; }
+        public ICommand AddToListCommand { get; set; } // Command for adding a new link to the ListView
+        public string? UrlText { get; set; } // Binds to the link text box
+        public event Action<string>? DuplicatedLink;
 
         public MainViewModel()
         {
@@ -34,7 +33,10 @@ namespace Tracker
 
         // Adds a new link to the list
         private void AddToList(object obj) {
-            LinkTracker.AddLink(new Link() { Url = UrlText });
+            // Check for duplicate links
+            if (!LinkTracker.AddLink(new Link() { Url = UrlText })) {
+                DuplicatedLink?.Invoke("Duplicate Link");
+            }
         }
     }
 }
