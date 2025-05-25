@@ -21,8 +21,7 @@ public partial class MainWindow : Window
         InitializeComponent();
 
         MainViewModel mainViewModel = new MainViewModel();
-        // Sets default object for data binding
-        this.DataContext = mainViewModel;
+        this.DataContext = mainViewModel; // Sets default object for data binding
 
         // WindowChrome is needed for window resizing
         var chrome = new WindowChrome
@@ -68,7 +67,13 @@ public partial class MainWindow : Window
             url += "&t=" + (int)selectedLink.TimeStamp.TotalSeconds + "s";
         }
         else if (url.Contains("twitch")) {
-            url += "?t=" + selectedLink.TimeStamp.Hours + "h" + selectedLink.TimeStamp.Minutes + "m" + selectedLink.TimeStamp.Seconds + "s";
+            if (url.Contains('?'))
+            {
+                url += '&';
+            }
+            else { url += '?'; }
+
+            url += "t=" + selectedLink.TimeStamp.Hours + 'h' + selectedLink.TimeStamp.Minutes + 'm' + selectedLink.TimeStamp.Seconds + 's';
         }
 
         // Opens the URL. Code from stackoverflow
