@@ -9,6 +9,7 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 using System.Windows.Shell;
+using Tracker.Models;
 
 namespace Tracker;
 
@@ -54,5 +55,24 @@ public partial class MainWindow : Window
         if (mousePos.X >= 0 && mousePos.X <= Top.ActualWidth && mousePos.Y >= 0 && mousePos.Y <= Top.ActualHeight) {
             DragMove();
         }
+    }
+
+    private void OpenLink(object sender, MouseButtonEventArgs e) {
+        Link selectedLink = (Link)Links.SelectedItem; // Get the selected link object to open
+        string url = selectedLink.Url;
+
+        // Check if the URL is a youtube or twitch link
+        if (url.Contains("youtube"))
+        {
+            url += "&t=" + (int)selectedLink.TimeStamp.TotalSeconds + "s";
+        }
+        else if (url.Contains("twitch")) {
+            url += "?t=" + selectedLink.TimeStamp.Hours + "h" + selectedLink.TimeStamp.Minutes + "m" + selectedLink.TimeStamp.Seconds + "s";
+        }
+
+        // Opens the URL. From stackoverflow
+        var sInfo = new System.Diagnostics.ProcessStartInfo(url);
+        sInfo.UseShellExecute = true;
+        System.Diagnostics.Process.Start(sInfo);
     }
 }
