@@ -13,9 +13,6 @@ using Tracker.Models;
 
 namespace Tracker;
 
-/// <summary>
-/// Interaction logic for MainWindow.xaml
-/// </summary>
 public partial class MainWindow : Window
 {
     
@@ -44,6 +41,8 @@ public partial class MainWindow : Window
         {
             MessageBox.Show(message);
         };
+
+        LinkTracker.Load();
     }
 
     // Clicking and dragging to move window
@@ -57,6 +56,8 @@ public partial class MainWindow : Window
         }
     }
 
+    // TODO: need to check the user is actually hovering a link when they double click in the listview. crashes with no links in listview
+    // Open links in the list view when the user double clicks them
     private void OpenLink(object sender, MouseButtonEventArgs e) {
         Link selectedLink = (Link)Links.SelectedItem; // Get the selected link object to open
         string url = selectedLink.Url;
@@ -70,7 +71,7 @@ public partial class MainWindow : Window
             url += "?t=" + selectedLink.TimeStamp.Hours + "h" + selectedLink.TimeStamp.Minutes + "m" + selectedLink.TimeStamp.Seconds + "s";
         }
 
-        // Opens the URL. From stackoverflow
+        // Opens the URL. Code from stackoverflow
         var sInfo = new System.Diagnostics.ProcessStartInfo(url);
         sInfo.UseShellExecute = true;
         System.Diagnostics.Process.Start(sInfo);

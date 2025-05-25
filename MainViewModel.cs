@@ -42,7 +42,7 @@ namespace Tracker
             TimeSpan timeStamp = TimeSpan.Parse(TimeStampText);
 
             // Add the link, display an error if it's a duplicate
-            if (!LinkTracker.AddLink(new Link() { Url = UrlText, Title = TitleText, TimeStamp = timeStamp}))
+            if (!LinkTracker.AddLink(new Link() { Url = UrlText, Title = TitleText, TimeStamp = timeStamp}, true))
             {
                 DuplicatedLink?.Invoke("Duplicate Link");
             }
