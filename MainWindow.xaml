@@ -7,7 +7,7 @@
         mc:Ignorable="d"
         Title="Tracker" 
         Height="260" 
-        Width="360" Background="{x:Null}" 
+        Width="420" Background="{x:Null}" 
         MouseLeftButtonDown="dragClick"
         WindowStyle="None" 
         AllowsTransparency="True" ResizeMode="CanResize" Opacity="0.95">
@@ -34,12 +34,14 @@
 
                 <Grid Grid.Row="0">
                     <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="180" />
-                        <ColumnDefinition Width="180" />
+                        <ColumnDefinition Width="160" />
+                        <ColumnDefinition Width="160" />
+                        <ColumnDefinition Width="100" />
                     </Grid.ColumnDefinitions>
 
-                    <TextBox Grid.Column="0" Text="{Binding UrlText}" Height="30" Width="157.5" Margin="15,0" VerticalAlignment="Top" HorizontalAlignment="left" BorderThickness="1" BorderBrush="Gray"/>
-                    <TextBox Grid.Column="1" Text="{Binding TimeStampText}" Height="30" Width="157.5" VerticalAlignment="Top" HorizontalAlignment="left" BorderThickness="1" BorderBrush="Gray"/>
+                    <TextBox Grid.Column="0" Text="{Binding UrlText}" Height="30" Width="145" Margin="15,0" VerticalAlignment="Top" HorizontalAlignment="left" BorderThickness="1" BorderBrush="Gray"/>
+                    <TextBox Grid.Column="1" Text="{Binding TitleText}" Height="30" Width="145" VerticalAlignment="Top" HorizontalAlignment="left" BorderThickness="1" BorderBrush="Gray"/>
+                    <TextBox Grid.Column="2" Text="{Binding TimeStampText}" Height="30" Width="85" VerticalAlignment="Top" HorizontalAlignment="left" BorderThickness="1" BorderBrush="Gray"/>
                 </Grid>
 
                 <Button Grid.Row="1" Height="30" Width="70" Margin="15,0" Command="{Binding AddToListCommand}" Content="Add" VerticalAlignment="Top" HorizontalAlignment="Left" BorderThickness="1" BorderBrush="Gray"/>
@@ -47,7 +49,9 @@
                 <ListView Grid.Row="2" Name="Links" Margin="15" ItemsSource="{Binding Links}" BorderBrush="Gray" Padding="0">
                     <ListView.View>
                         <GridView>
-                            <GridViewColumn Header="Links" DisplayMemberBinding="{Binding Url}"/>
+                            <GridViewColumn Header="URL" DisplayMemberBinding="{Binding Url}" Width="140"/>
+                            <GridViewColumn Header="Title" DisplayMemberBinding="{Binding Title}" Width="140"/>
+                            <GridViewColumn Header="Time Stamp" DisplayMemberBinding="{Binding TimeStamp}" Width="100"/>
                         </GridView>
                     </ListView.View>
                 </ListView>

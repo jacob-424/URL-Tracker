@@ -17,10 +17,10 @@ namespace Tracker
         // Creates a new reference to the collection of links so it can be binded to the ListView
         public ObservableCollection<Link> Links { get; } = LinkTracker.GetLinks();
 
-
-        public string UrlText { get; set; } = ""; // Binds to the link text box
-        //public string TitleText { get; set; } = "";
-        //public string TimeStampText { get; set; } = "";
+        // Bind to the url, title, and time stamp text field
+        public string UrlText { get; set; } = "";
+        public string TitleText { get; set; } = "";
+        public string TimeStampText { get; set; } = "";
 
         public ICommand AddToListCommand { get; set; } // Command for adding a new link to the ListView
         public event Action<string>? DuplicatedLink;
@@ -39,10 +39,10 @@ namespace Tracker
         // Adds a new link to the list
         private void AddToList(object obj)
         {
-            //TimeSpan timeStamp = TimeSpan.Parse(TimeStampText);
+            TimeSpan timeStamp = TimeSpan.Parse(TimeStampText);
 
             // Add the link, display an error if it's a duplicate
-            if (!LinkTracker.AddLink(new Link() { Url = UrlText/*, Title = TitleText, TimeStamp = timeStamp */}))
+            if (!LinkTracker.AddLink(new Link() { Url = UrlText, Title = TitleText, TimeStamp = timeStamp}))
             {
                 DuplicatedLink?.Invoke("Duplicate Link");
             }
