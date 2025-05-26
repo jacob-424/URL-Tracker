@@ -47,7 +47,8 @@ public partial class MainWindow : Window
     // Clicking and dragging to move window
     private void dragClick(object sender, MouseButtonEventArgs e)
     {
-        Point mousePos = e.GetPosition(Top); // Current mouse pos relative to the top border
+        // Current mouse pos relative to the top border
+        Point mousePos = e.GetPosition(Top);
         
         // Check if the mouse is within the top border
         if (mousePos.X >= 0 && mousePos.X <= Top.ActualWidth && mousePos.Y >= 0 && mousePos.Y <= Top.ActualHeight) {
@@ -55,13 +56,28 @@ public partial class MainWindow : Window
         }
     }
 
-    // TODO: need to check the user is actually hovering a link when they double click in the listview. crashes with no links in listview
     // Open links in the list view when the user double clicks them
     private void OpenLink(object sender, MouseButtonEventArgs e) {
-        Link selectedLink = (Link)Links.SelectedItem; // Get the selected link object to open
-        string url = selectedLink.Url;
 
-        // Check if the URL is a youtube or twitch link
+        // Check that there is a selected link in the ListView
+        if (LinkListView.SelectedItem == null) { return; }
+
+        // Get the UI container for the selected link
+        var itemContainer = LinkListView.ItemContainerGenerator.ContainerFromItem(LinkListView.SelectedItem) as ListViewItem;
+        if (itemContainer == null) { return; }
+
+        // Get mouse position relative to the links UI container
+        Point mousePos = e.GetPosition(itemContainer);
+
+        // Return if the mouse is not hovering over the selected link
+        if (!(mousePos.X >= 0 && mousePos.X <= itemContainer.ActualWidth && mousePos.Y >= 0 && mousePos.Y <= itemContainer.ActualHeight)) {
+            return;
+        }
+
+        Link selectedLink = (Link)LinkListView.SelectedItem; // Get the selected link object to open
+        string url = selectedLink.Url;        
+
+        // Check if the URL is a youtube or twitch link and create the URL for the appropriate one
         if (url.Contains("youtube"))
         {
             url += "&t=" + (int)selectedLink.TimeStamp.TotalSeconds + "s";
