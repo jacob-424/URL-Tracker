@@ -92,9 +92,23 @@ public partial class MainWindow : Window
             url += "t=" + selectedLink.TimeStamp.Hours + 'h' + selectedLink.TimeStamp.Minutes + 'm' + selectedLink.TimeStamp.Seconds + 's';
         }
 
-        // Opens the URL. Code from stackoverflow
+        // Opens the URL using the defualt web browser. Code from stackoverflow
         var sInfo = new System.Diagnostics.ProcessStartInfo(url);
         sInfo.UseShellExecute = true;
         System.Diagnostics.Process.Start(sInfo);
+    }
+
+    private void DropLink(object sender, DragEventArgs e) {
+        string url = "";
+
+        if (e.Data.GetDataPresent(DataFormats.Text)) {
+            url = (string)e.Data.GetData(DataFormats.Text);
+        }
+
+        // Checks if DataContext is set to a MainViewModel object, if it is, then assign it to mainViewModel
+        // Sets the same object instance from this class's constructor to mainViewModel
+        if (DataContext is MainViewModel mainViewModel) {
+            mainViewModel.ProcessUrl(url);
+        }
     }
 }

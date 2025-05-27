@@ -2,8 +2,12 @@
 using System.CodeDom;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.IO;
 using System.Linq;
+using System.Net;
+using System.Net.Http;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
@@ -46,6 +50,15 @@ namespace Tracker
             {
                 DuplicatedLink?.Invoke("Duplicate Link");
             }
+        }
+
+        internal void ProcessUrl(string url) {
+            HttpClient client = new HttpClient();
+            string? html = client.GetStringAsync(url).ToString();
+
+            using StreamWriter writer = new StreamWriter("C:\\Users\\Jacob\\source\\repos\\Tracker\\html.txt", false);
+            writer.Write(html);
+
         }
     }
 }

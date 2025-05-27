@@ -10,7 +10,10 @@
         Width="420" Background="{x:Null}" 
         MouseLeftButtonDown="dragClick"
         WindowStyle="None" 
-        AllowsTransparency="True" ResizeMode="CanResize" Opacity="0.95">
+        AllowsTransparency="True" ResizeMode="CanResize" Opacity="0.95"
+        AllowDrop="True"
+        Drop="DropLink"
+        >
 
     <Border CornerRadius="12" Background="#FF3B1E46" BorderBrush="Gray" BorderThickness="0.3" Padding="0">
         <Grid>
