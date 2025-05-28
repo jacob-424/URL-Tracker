@@ -77,7 +77,7 @@ public partial class MainWindow : Window
         Link selectedLink = (Link)LinkListView.SelectedItem; // Get the selected link object to open
         string url = selectedLink.Url;        
 
-        // Check if the URL is a youtube or twitch link and create the URL for the appropriate one
+        // Check if the URL is a youtube or twitch link, then add the timestamp to the url
         if (url.Contains("youtube"))
         {
             url += "&t=" + (int)selectedLink.TimeStamp.TotalSeconds + "s";
@@ -101,6 +101,7 @@ public partial class MainWindow : Window
     private void DropLink(object sender, DragEventArgs e) {
         string url = "";
 
+        // Get the url from the dropped link
         if (e.Data.GetDataPresent(DataFormats.Text)) {
             url = (string)e.Data.GetData(DataFormats.Text);
         }

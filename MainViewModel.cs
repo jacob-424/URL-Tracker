@@ -13,6 +13,7 @@ using System.Windows;
 using System.Windows.Input;
 using Tracker.Commands;
 using Tracker.Models;
+using HtmlAgilityPack;
 
 namespace Tracker
 {
@@ -53,12 +54,69 @@ namespace Tracker
         }
 
         internal void ProcessUrl(string url) {
-            HttpClient client = new HttpClient();
-            string? html = client.GetStringAsync(url).ToString();
+            HtmlWeb web = new HtmlWeb();
+            HtmlDocument doc = web.Load(url); // Load HTML from url
+            HtmlNode? titleNode = null; // Node representing the title
+            string title = ""; // Title text
 
-            using StreamWriter writer = new StreamWriter("C:\\Users\\Jacob\\source\\repos\\Tracker\\html.txt", false);
-            writer.Write(html);
+            if (url.ToLower().Contains("youtube"))
+            {
+                // Gets a node representing the title
+                titleNode = doc.DocumentNode.SelectSingleNode("//head/title");
 
+                // Check if there was no title found
+                if (titleNode == null)
+                {
+                    MessageBox.Show("Null youtube node");
+                }
+
+                // Get the text of the title node
+                title = titleNode.InnerText;
+                title = title.Replace("- YouTube", "").Trim();
+            }
+            else if (url.ToLower().Contains("twitch")) {
+                
+                /* Initial request to twitch does not send the full HTML with the vod title,
+                    so need to wait 500 miliseconds and request the page again */
+                Thread.Sleep(500);
+                doc = web.Load(url);
+
+                // Gets a node representing the stream vod title
+                /* Printed doc.DocumentNode.OuterHtml to a txt file, then found the property og:title which
+                    contains the vod title. SelectSingleNode will parse for this property and return a node
+                    that represents it */
+                titleNode = doc.DocumentNode.SelectSingleNode("//meta[@property=\"og:title\"]");
+                
+                // Check if there was no title found
+                if (titleNode == null)
+                {
+                    MessageBox.Show("Null twitch node");
+                }
+
+                // Gets the 'content' attribute of the property og:title. 'content' contains the vod title
+                title = titleNode.GetAttributeValue("content", "default value");
+
+                /* Each vod title ends with '- username on Twitch', this loop finds the index of the
+                    last '-' that occurs in the title */
+                int dashIndex = -1;
+                for (int i = title.Length - 1; i >= 0; i--)
+                {
+                    // Check if a dash is found
+                    if (title[i] == '-') {
+                        dashIndex = i;
+                        break;
+                    }
+                }
+
+                // Cut off the title at the last '-'
+                title = title.Remove(dashIndex).Trim();
+            }
+
+            // Add the link, display an error if it's a duplicate
+            if (!LinkTracker.AddLink(new Link() { Url = url, Title = title, TimeStamp = new TimeSpan(0) }, true))
+            {
+                DuplicatedLink?.Invoke("Duplicate Link");
+            }
         }
     }
 }
