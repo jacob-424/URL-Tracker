@@ -30,7 +30,7 @@ namespace Tracker.Models
                 Links.Add(newLink);
 
                 if (updateFile) {
-                    LinkTracker.Update(newLink);
+                    //LinkTracker.Update(newLink);                          REENABLE UPDATING~~~~~!!!!!
                 }
                 return true;
             }

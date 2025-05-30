@@ -98,8 +98,11 @@ public partial class MainWindow : Window
         System.Diagnostics.Process.Start(sInfo);
     }
 
-    private void DropLink(object sender, DragEventArgs e) {
+    // TODO: add link validation using a CheckIfLink function
+    private void Window_Drop(object sender, DragEventArgs e) {
         string url = "";
+
+        DragOverlay.Visibility = Visibility.Collapsed;
 
         // Get the url from the dropped link
         if (e.Data.GetDataPresent(DataFormats.Text)) {
@@ -112,4 +115,16 @@ public partial class MainWindow : Window
             mainViewModel.ProcessUrl(url);
         }
     }
+
+    /*private void Window_DragOver(object sender, DragEventArgs e) {
+        DragOverlay.Visibility = Visibility.Visible;
+    }
+
+    private void Window_DragLeave(object sender, DragEventArgs e) {
+        Point mousePos = e.GetPosition(this);
+
+        if (mousePos.X < 0 || mousePos.Y < 0 || mousePos.X > ActualWidth || mousePos.Y > ActualHeight) {
+            DragOverlay.Visibility = Visibility.Collapsed;
+        }
+    }*/
 }

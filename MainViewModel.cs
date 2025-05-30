@@ -82,9 +82,10 @@ namespace Tracker
                 doc = web.Load(url);
 
                 // Gets a node representing the stream vod title
-                /* Printed doc.DocumentNode.OuterHtml to a txt file, then found the property og:title which
+                /* Right clicked and viewed page source on twitch, then found the property og:title which
                     contains the vod title. SelectSingleNode will parse for this property and return a node
-                    that represents it */
+                    that represents it. There are other things that contain the title like, 'title' and 'twitter:title',
+                    but they return null more often than og:title */
                 titleNode = doc.DocumentNode.SelectSingleNode("//meta[@property=\"og:title\"]");
                 
                 // Check if there was no title found

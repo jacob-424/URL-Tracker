@@ -10,60 +10,70 @@
         Width="420" Background="{x:Null}" 
         MouseLeftButtonDown="dragClick"
         WindowStyle="None" 
-        AllowsTransparency="True" ResizeMode="CanResize" Opacity="0.95"
+        AllowsTransparency="True" ResizeMode="CanResize" Opacity="0.75"
         AllowDrop="True"
-        Drop="DropLink"
-        >
+        Drop="Window_Drop">
+        <!-- DragOver="Window_DragOver"
+        DragLeave="Window_DragLeave" -->
+        
+    <Grid>
+        
+        <!-- Main Ui -->
+        <Border CornerRadius="12" Background="#FF3B1E46" BorderBrush="Gray" BorderThickness="0.3" Padding="0">
+            <Grid>
 
-    <Border CornerRadius="12" Background="#FF3B1E46" BorderBrush="Gray" BorderThickness="0.3" Padding="0">
-        <Grid>
-
-            <Grid.RowDefinitions>
-                <RowDefinition Height="30"/>
-                <RowDefinition />
-            </Grid.RowDefinitions>
-
-            <!-- Top border for dragging window -->
-            <Border Name="Top" Grid.Row="0" Height="30" HorizontalAlignment="Stretch" VerticalAlignment="Top"/>
-
-            <Label Content="Link" Margin="15,0" VerticalAlignment="Top" HorizontalAlignment="Left" Foreground="White" />
-            
-            <Grid Grid.Row="1">
                 <Grid.RowDefinitions>
-                    <RowDefinition Height="40" />
-                    <RowDefinition Height="40" />
-                    <RowDefinition Height="*" />
+                    <RowDefinition Height="30"/>
+                    <RowDefinition />
                 </Grid.RowDefinitions>
 
-                <Grid Grid.Row="0">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="160" />
-                        <ColumnDefinition Width="160" />
-                        <ColumnDefinition Width="100" />
-                    </Grid.ColumnDefinitions>
+                <!-- Top border for dragging window -->
+                <Border Name="Top" Grid.Row="0" Height="30" HorizontalAlignment="Stretch" VerticalAlignment="Top"/>
 
-                    <TextBox Grid.Column="0" Text="{Binding UrlText}" Height="30" Width="145" Margin="15,0" VerticalAlignment="Top" HorizontalAlignment="left" BorderThickness="1" BorderBrush="Gray"/>
-                    <TextBox Grid.Column="1" Text="{Binding TitleText}" Height="30" Width="145" VerticalAlignment="Top" HorizontalAlignment="left" BorderThickness="1" BorderBrush="Gray"/>
-                    <TextBox Grid.Column="2" Text="{Binding TimeStampText}" Height="30" Width="85" VerticalAlignment="Top" HorizontalAlignment="left" BorderThickness="1" BorderBrush="Gray"/>
+                <Label Content="Link" Margin="15,0" VerticalAlignment="Top" HorizontalAlignment="Left" Foreground="White" />
+
+                <Grid Grid.Row="1">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="40" />
+                        <RowDefinition Height="40" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <Grid Grid.Row="0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="160" />
+                            <ColumnDefinition Width="160" />
+                            <ColumnDefinition Width="100" />
+                        </Grid.ColumnDefinitions>
+
+                        <TextBox Grid.Column="0" Text="{Binding UrlText}" Height="30" Width="145" Margin="15,0" VerticalAlignment="Top" HorizontalAlignment="left" BorderThickness="1" BorderBrush="Gray"/>
+                        <TextBox Grid.Column="1" Text="{Binding TitleText}" Height="30" Width="145" VerticalAlignment="Top" HorizontalAlignment="left" BorderThickness="1" BorderBrush="Gray"/>
+                        <TextBox Grid.Column="2" Text="{Binding TimeStampText}" Height="30" Width="85" VerticalAlignment="Top" HorizontalAlignment="left" BorderThickness="1" BorderBrush="Gray"/>
+                    </Grid>
+
+                    <Button Grid.Row="1" Height="30" Width="70" Margin="15,0" Command="{Binding AddToListCommand}" Content="Add" VerticalAlignment="Top" HorizontalAlignment="Left" BorderThickness="1" BorderBrush="Gray"/>
+
+                    <ListView Grid.Row="2" Name="LinkListView" Margin="15" ItemsSource="{Binding Links}" MouseDoubleClick="OpenLink" BorderBrush="Gray" Padding="0">
+                        <ListView.View>
+                            <GridView>
+                                <GridViewColumn Header="URL" DisplayMemberBinding="{Binding Url}" Width="140"/>
+                                <GridViewColumn Header="Title" DisplayMemberBinding="{Binding Title}" Width="140"/>
+                                <GridViewColumn Header="Time Stamp" DisplayMemberBinding="{Binding TimeStamp}" Width="95"/>
+                            </GridView>
+                        </ListView.View>
+                    </ListView>
+
+
+
                 </Grid>
 
-                <Button Grid.Row="1" Height="30" Width="70" Margin="15,0" Command="{Binding AddToListCommand}" Content="Add" VerticalAlignment="Top" HorizontalAlignment="Left" BorderThickness="1" BorderBrush="Gray"/>
-
-                <ListView Grid.Row="2" Name="LinkListView" Margin="15" ItemsSource="{Binding Links}" MouseDoubleClick="OpenLink" BorderBrush="Gray" Padding="0">
-                    <ListView.View>
-                        <GridView>
-                            <GridViewColumn Header="URL" DisplayMemberBinding="{Binding Url}" Width="140"/>
-                            <GridViewColumn Header="Title" DisplayMemberBinding="{Binding Title}" Width="140"/>
-                            <GridViewColumn Header="Time Stamp" DisplayMemberBinding="{Binding TimeStamp}" Width="95"/>
-                        </GridView>
-                    </ListView.View>
-                </ListView>
-
-
-
             </Grid>
+        </Border>
 
-        </Grid>
-    </Border>
-    
+        <!-- Drag Link Overlay -->
+        <Border Name="DragOverlay" CornerRadius="12" Background="DarkBlue" BorderBrush="Gray" Visibility="Collapsed" BorderThickness="0.3" Padding="0">
+            
+        </Border>
+
+    </Grid>
 </Window>
