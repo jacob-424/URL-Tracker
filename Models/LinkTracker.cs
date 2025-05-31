@@ -27,10 +27,10 @@ namespace Tracker.Models
         {
             // Check if a link with the same url already exists
             if (!Links.Any(l => l.Url == newLink.Url)) {
-                Links.Add(newLink);
+                Links.Insert(0, newLink);
 
                 if (updateFile) {
-                    //LinkTracker.Update(newLink);                          REENABLE UPDATING~~~~~!!!!!
+                    LinkTracker.Update(newLink);
                 }
                 return true;
             }
