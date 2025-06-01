@@ -29,7 +29,7 @@ public partial class MainWindow : Window
             CaptionHeight = 0, // No draggable title area
             CornerRadius = new CornerRadius(0),
             GlassFrameThickness = new Thickness(0),
-            ResizeBorderThickness = new Thickness(6), // Makes edges resizable
+            ResizeBorderThickness = new Thickness(10), // Makes edges resizable
             UseAeroCaptionButtons = false
         };
         WindowChrome.SetWindowChrome(this, chrome);
@@ -56,7 +56,8 @@ public partial class MainWindow : Window
         }
     }
 
-    // Open links in the list view when the user double clicks them
+    // Open links in the list view when the user double clicks the entire item
+    // Non-MVVM version: Uses MouseDoubleClick in the ListView
     private void OpenLink(object sender, MouseButtonEventArgs e) {
 
         // Check that there is a selected link in the ListView

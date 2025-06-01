@@ -14,6 +14,7 @@ using System.Windows.Input;
 using Tracker.Commands;
 using Tracker.Models;
 using HtmlAgilityPack;
+using System.Security.Policy;
 
 namespace Tracker
 {
@@ -27,12 +28,16 @@ namespace Tracker
         public string TitleText { get; set; } = "";
         public string TimeStampText { get; set; } = "";
 
-        public ICommand AddToListCommand { get; set; } // Command for adding a new link to the ListView
+        public ICommand AddToListCommand { get; set; } // Adds a new link to the ListView
+        public ICommand RemoveFromListCommand { get; } // Removes a link from the ListView
+        public ICommand OpenLinkCommand { get; } // Opens the links url after a button click
         public event Action<string>? DuplicatedLink;
 
         public MainViewModel()
         {
             AddToListCommand = new RelayCommand(AddToList, CanAddToList);
+            RemoveFromListCommand = new RelayCommand(RemoveFromList, CanRemoveFromList);    
+            OpenLinkCommand = new RelayCommand(OpenLink, CanOpenLink);
         }
 
         // Checks if we should add to the list
@@ -53,6 +58,47 @@ namespace Tracker
             }
         }
 
+        private bool CanRemoveFromList(object obj) {
+            return true;
+        }
+
+        private void RemoveFromList(object obj) {
+            Link link = (Link)obj;
+            LinkTracker.RemoveLink(link);
+        }
+
+        private bool CanOpenLink(object obj) {
+            return true;
+        }
+
+        // Opens a link in the default browser. MVVM implementation of MainWindow's Open link
+        private void OpenLink(object obj) {
+            Link link = (Link)obj;
+            string url = link.Url;
+
+            // Check if the URL is a youtube or twitch link, then add the timestamp to the end of the url
+            if (url.Contains("youtube"))
+            {
+                url += "&t=" + (int)link.TimeStamp.TotalSeconds + "s";
+            }
+            else if (url.Contains("twitch"))
+            {
+                if (url.Contains('?'))
+                {
+                    url += '&';
+                }
+                else { url += '?'; }
+
+                url += "t=" + link.TimeStamp.Hours + 'h' + link.TimeStamp.Minutes + 'm' + link.TimeStamp.Seconds + 's';
+            }
+
+            // Opens the URL using the defualt web browser. Code from stackoverflow
+            var sInfo = new System.Diagnostics.ProcessStartInfo(url);
+            sInfo.UseShellExecute = true;
+            System.Diagnostics.Process.Start(sInfo);
+        }
+
+        // Retrieves the title of the video/vod from the url and adds the new Link to the list
         internal void ProcessUrl(string url) {
             HtmlWeb web = new HtmlWeb();
             HtmlDocument doc = web.Load(url); // Load HTML from url
@@ -64,7 +110,7 @@ namespace Tracker
                 // Gets a node representing the title
                 titleNode = doc.DocumentNode.SelectSingleNode("//head/title");
 
-                // Check if there was no title found
+                // Display an error if there was no title found
                 if (titleNode == null)
                 {
                     MessageBox.Show("Null youtube node");
@@ -88,7 +134,7 @@ namespace Tracker
                     but they return null more often than og:title */
                 titleNode = doc.DocumentNode.SelectSingleNode("//meta[@property=\"og:title\"]");
                 
-                // Check if there was no title found
+                // Display an error if there was no title found
                 if (titleNode == null)
                 {
                     MessageBox.Show("Null twitch node");

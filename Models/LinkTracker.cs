@@ -15,7 +15,7 @@ namespace Tracker.Models
         // List of all current links
         private static ObservableCollection<Link> Links = new ObservableCollection<Link>();
 
-        private static string FilePath = "C:\\Users\\Jacob\\source\\repos\\Tracker\\Glorp.txt";
+        private static string FilePath = "C:\\Users\\Jacob\\source\\repos\\Tracker\\Glorp.txt"; // Save file
         private static char Delimiter = ',';
 
         internal static ObservableCollection<Link> GetLinks() {
@@ -30,15 +30,23 @@ namespace Tracker.Models
                 Links.Insert(0, newLink);
 
                 if (updateFile) {
-                    LinkTracker.Update(newLink);
+                    LinkTracker.AddLinkToFile(newLink);
                 }
                 return true;
             }
             return false;
         }
 
+        // Removes a link from the collection and updates the save file
         internal static bool RemoveLink(Link link) {
-            return Links.Remove(link);
+            
+            // If the link removal was successful, update the save file
+            if (Links.Remove(link)) {
+                SaveAllLinks();
+                return true;
+            }
+
+            return false;
         }
 
         // Loads saved links from a CSV file
@@ -64,7 +72,7 @@ namespace Tracker.Models
             }
         }
 
-        // Saves all links in the collection to a CSV file
+        // Overwrites the CSV file with all current links in the collection
         private static void SaveAllLinks() { 
 
             // Using automatically closes the file when reader goes out of scope
@@ -78,7 +86,7 @@ namespace Tracker.Models
         }
 
         // Updates the FilePath file with a new link
-        private static void Update(Link link) {
+        private static void AddLinkToFile(Link link) {
             using StreamWriter writer = new StreamWriter(FilePath, true); // Open file for appending
 
             // Write the new link

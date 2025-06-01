@@ -32,20 +32,25 @@
                 <!-- Top border for dragging window -->
                 <Border Name="Top" Grid.Row="0" Height="30" HorizontalAlignment="Stretch" VerticalAlignment="Top"/>
 
-                <Label Content="Title" Margin="14,0" VerticalAlignment="Center" HorizontalAlignment="Left" Foreground="White" />
-                <Label Content="URL" Margin="44,0" VerticalAlignment="Center" HorizontalAlignment="Right" Foreground="White" />
-                
+                <Grid Grid.Row="0" ShowGridLines="False">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="83"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Label Grid.Row="0" Grid.Column="0" Content="Title" Margin="14,0" VerticalAlignment="Center" HorizontalAlignment="Left" Foreground="White" />
+                    <Label Grid.Row="0" Grid.Column="1" Content="URL" Margin="8,0" VerticalAlignment="Center" HorizontalAlignment="Left" Foreground="White" />
+                </Grid>
+
                 <Grid Grid.Row="1">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="*"/>
                     </Grid.RowDefinitions>
 
-                    <ListView Grid.Row="2" Name="LinkListView" Margin="5,-5" ItemsSource="{Binding Links}" MouseDoubleClick="OpenLink" 
+                    <!-- Temp removed: MouseDoubleClick="OpenLink" -->
+                    <ListView Grid.Row="2" Name="LinkListView" Margin="5,-5" ItemsSource="{Binding Links}"
                               Background="Transparent" BorderBrush="{x:Null}" Padding="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled"
                               ScrollViewer.VerticalScrollBarVisibility="Disabled" Foreground="White">
-                        <!-- <ListView.Items>
-                            <Models:Link Title="Sample Title" TimeStamp="0"/>
-                        </ListView.Items> -->
                         
                         <!-- List view item customization -->
                         <ListView.ItemContainerStyle>
@@ -67,23 +72,37 @@
 
 
                         <ListView.ItemTemplate>
-
                             <DataTemplate>
-                                <Grid HorizontalAlignment="Stretch">
+                                <Grid HorizontalAlignment="Stretch" ShowGridLines="False">
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="*"/>
                                         <ColumnDefinition Width="75"/>
+                                        <ColumnDefinition Width="35"/>
+                                        <ColumnDefinition Width="35"/>
                                     </Grid.ColumnDefinitions>
 
-                                    <!-- Title/URL Rounded Border -->
+                                    <!-- Title/URL item Rounded Border -->
                                     <Border Grid.Column="0" Background="#23313F" CornerRadius="12" Margin="3" Padding="8">
                                         <TextBlock Text="{Binding Title}" Grid.Column="0" HorizontalAlignment="Left" FontSize="13.5" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" />
                                     </Border>
 
-                                    <!-- Timestamp Rounded Border -->
+                                    <!-- Timestamp item Rounded Border -->
                                     <Border Grid.Column="1" Background="#23313F" CornerRadius="12" Margin="3" Padding="8">
                                         <TextBlock Text="{Binding TimeStamp}" Grid.Column="1" HorizontalAlignment="Center" FontSize="13.5" TextWrapping="NoWrap" />
                                     </Border>
+
+                                    <!-- Open Link Button -->
+                                        <Border Grid.Column="2" Background="#23313F" CornerRadius="12" Margin="3" Padding="8">
+                                        <Button Content="" Command="{Binding DataContext.OpenLinkCommand, RelativeSource={RelativeSource AncestorType=ListView}}" 
+                                                CommandParameter="{Binding}" />
+                                    </Border>
+
+                                    <!-- Remove Link Button -->
+                                    <Border Grid.Column="3" Background="#23313F" CornerRadius="12" Margin="3" Padding="8">
+                                        <Button Content="" Command="{Binding DataContext.RemoveFromListCommand, RelativeSource={RelativeSource AncestorType=ListView}}" 
+                                                CommandParameter="{Binding}" />
+                                    </Border>
+                                    
                                 </Grid>
                             </DataTemplate>
                         </ListView.ItemTemplate>
