@@ -11,7 +11,7 @@
         Width="420" Background="{x:Null}" 
         MouseLeftButtonDown="dragClick"
         WindowStyle="None" 
-        AllowsTransparency="True" ResizeMode="CanResize" Opacity="0.95"
+        AllowsTransparency="True" ResizeMode="CanResize"
         AllowDrop="True"
         Drop="Window_Drop">
         <!-- DragOver="Window_DragOver"
@@ -20,38 +20,54 @@
     <Grid>
         
         <!-- Main Ui -->
-        <Border CornerRadius="12" Background="#FF3B1E46" BorderBrush="Gray" BorderThickness="0.3" Padding="0">
-            <Grid>
+        <Border CornerRadius="12" Background="#2c3e50" BorderBrush="Gray" BorderThickness="0.5"  Padding="0">
+            <Grid ShowGridLines="False">
 
                 <Grid.RowDefinitions>
                     <RowDefinition Height="30"/>
                     <RowDefinition />
+                    <RowDefinition Height="11"/>
                 </Grid.RowDefinitions>
 
                 <!-- Top border for dragging window -->
                 <Border Name="Top" Grid.Row="0" Height="30" HorizontalAlignment="Stretch" VerticalAlignment="Top"/>
 
-                <Label Content="Link Tracker" Margin="15,0" VerticalAlignment="Top" HorizontalAlignment="Left" Foreground="White" />
-
+                <Label Content="Title" Margin="14,0" VerticalAlignment="Center" HorizontalAlignment="Left" Foreground="White" />
+                <Label Content="URL" Margin="44,0" VerticalAlignment="Center" HorizontalAlignment="Right" Foreground="White" />
+                
                 <Grid Grid.Row="1">
                     <Grid.RowDefinitions>
-                        <RowDefinition Height="*" />
+                        <RowDefinition Height="*"/>
                     </Grid.RowDefinitions>
 
-                    <ListView Grid.Row="2" Name="LinkListView" Margin="15" ItemsSource="{Binding Links}" MouseDoubleClick="OpenLink" BorderBrush="Gray" Padding="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                    <ListView Grid.Row="2" Name="LinkListView" Margin="5,-5" ItemsSource="{Binding Links}" MouseDoubleClick="OpenLink" 
+                              Background="Transparent" BorderBrush="{x:Null}" Padding="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                              ScrollViewer.VerticalScrollBarVisibility="Disabled" Foreground="White">
                         <!-- <ListView.Items>
                             <Models:Link Title="Sample Title" TimeStamp="0"/>
                         </ListView.Items> -->
                         
-                        <!-- Needed for column size stretching -->
+                        <!-- List view item customization -->
                         <ListView.ItemContainerStyle>
                             <Style TargetType="ListViewItem">
-                                <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                                <Setter Property="HorizontalContentAlignment" Value="Stretch"/> <!-- Needed for column resizing and streching behavior -->
+                                <Setter Property="Foreground" Value="White"/>
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="ListViewItem">
+                                            <Border Background="Transparent"
+                                                    Padding="0.5">
+                                                <ContentPresenter />
+                                            </Border>
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
                             </Style>
                         </ListView.ItemContainerStyle>
 
+
                         <ListView.ItemTemplate>
-                            
+
                             <DataTemplate>
                                 <Grid HorizontalAlignment="Stretch">
                                     <Grid.ColumnDefinitions>
@@ -59,15 +75,19 @@
                                         <ColumnDefinition Width="75"/>
                                     </Grid.ColumnDefinitions>
 
-                                    <TextBlock Text="{Binding Title}" Grid.Column="0" HorizontalAlignment="Left" FontSize="14" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" />
-                                    <TextBlock Text="{Binding TimeStamp}" Grid.Column="1" HorizontalAlignment="Right" FontSize="14" TextWrapping="NoWrap" />
+                                    <!-- Title/URL Rounded Border -->
+                                    <Border Grid.Column="0" Background="#23313F" CornerRadius="12" Margin="3" Padding="8">
+                                        <TextBlock Text="{Binding Title}" Grid.Column="0" HorizontalAlignment="Left" FontSize="13.5" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" />
+                                    </Border>
 
+                                    <!-- Timestamp Rounded Border -->
+                                    <Border Grid.Column="1" Background="#23313F" CornerRadius="12" Margin="3" Padding="8">
+                                        <TextBlock Text="{Binding TimeStamp}" Grid.Column="1" HorizontalAlignment="Center" FontSize="13.5" TextWrapping="NoWrap" />
+                                    </Border>
                                 </Grid>
                             </DataTemplate>
                         </ListView.ItemTemplate>
                     </ListView>
-
-
 
                 </Grid>
 
