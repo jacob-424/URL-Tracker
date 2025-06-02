@@ -49,6 +49,18 @@ namespace Tracker.Models
             return false;
         }
 
+        // Updates a link with a new timestamp
+        internal static bool SetTimestamp(Link link, TimeSpan newTimeStamp) {
+            
+            // Update the timestamp if it exists in Links
+            if (Links.Contains(link)) {
+                link.TimeStamp = newTimeStamp;
+                return true;
+            }
+
+            return false;
+        }
+
         // Loads saved links from a CSV file
         internal static void Load() {
 
