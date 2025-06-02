@@ -52,7 +52,7 @@
                               Background="Transparent" BorderBrush="{x:Null}" Padding="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled"
                               ScrollViewer.VerticalScrollBarVisibility="Disabled" Foreground="White">
                         
-                        <!-- List view item customization -->
+                        <!-- List view item appearance customization -->
                         <ListView.ItemContainerStyle>
                             <Style TargetType="ListViewItem">
                                 <Setter Property="HorizontalContentAlignment" Value="Stretch"/> <!-- Needed for column resizing and streching behavior -->
@@ -77,92 +77,129 @@
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="*"/>
                                         <ColumnDefinition Width="75"/>
-                                        <ColumnDefinition Width="35"/>
-                                        <ColumnDefinition Width="35"/>
                                     </Grid.ColumnDefinitions>
 
-                                    <!-- Title/URL item Rounded Border -->
+                                    <!-- Title rounded border -->
                                     <Border Grid.Column="0" Background="#23313F" CornerRadius="12" Margin="3" Padding="8">
-                                        <TextBlock Text="{Binding Title}" Grid.Column="0" HorizontalAlignment="Left" FontSize="13.5" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" />
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="50"/>
+                                            </Grid.ColumnDefinitions>
+
+                                            <TextBlock Grid.Column="0" Text="{Binding Title}" HorizontalAlignment="Left" FontSize="13.5" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" />
+
+                                            <!-- Open link button -->
+                                            <Button Grid.Column="1" x:Name="OpenLinkButton" FontFamily="Segoe MDL2 Assets" Content="" FontSize="14" ToolTip="Open Link"
+                                                Background="Transparent" Foreground="White" Visibility="Hidden" Margin="0,0,25,0" BorderBrush="{x:Null}" BorderThickness="0" Padding="0" Cursor="Hand" Focusable="False"
+                                                Command="{Binding DataContext.OpenLinkCommand, RelativeSource={RelativeSource AncestorType=ListView}}" 
+                                                CommandParameter="{Binding}">
+
+                                                <Button.Style>
+                                                    <Style TargetType="Button">
+
+                                                        <!-- Overrides default button template -->
+                                                        <Setter Property="Template">
+                                                            <Setter.Value>
+                                                                <ControlTemplate TargetType="Button">
+                                                                    <ContentPresenter HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                                                                </ControlTemplate>
+                                                            </Setter.Value>
+                                                        </Setter>
+
+                                                        <!-- Default button opacity -->
+                                                        <Setter Property="Opacity" Value="0.35"/>
+
+                                                        <!-- Set buton opacity to 1 when hovered -->
+                                                        <Style.Triggers>
+                                                            <Trigger Property="IsMouseOver" Value="True">
+                                                                <Setter Property="Opacity" Value="1"/>
+                                                            </Trigger>
+                                                        </Style.Triggers>
+
+                                                    </Style>
+                                                </Button.Style>
+                                            </Button>
+
+                                            <!-- Remove link button -->
+                                            <Button Grid.Column="1" x:Name="RemoveLinkButton" FontFamily="Segoe MDL2 Assets" Content="" FontSize="14" ToolTip="Remove Link"
+                                                Background="Transparent" Foreground="White" Visibility="Hidden" BorderBrush="{x:Null}" BorderThickness="0" Padding="0" Cursor="Hand" Focusable="False"
+                                                Command="{Binding DataContext.RemoveFromListCommand, RelativeSource={RelativeSource AncestorType=ListView}}" 
+                                                CommandParameter="{Binding}">
+
+                                                <Button.Style>
+                                                    <Style TargetType="Button">
+
+                                                        <!-- Overrides default button template -->
+                                                        <Setter Property="Template">
+                                                            <Setter.Value>
+                                                                <ControlTemplate TargetType="Button">
+                                                                    <ContentPresenter HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                                                                </ControlTemplate>
+                                                            </Setter.Value>
+                                                        </Setter>
+
+                                                        <!-- Default button opacity -->
+                                                        <Setter Property="Opacity" Value="0.35"/>
+
+                                                        <!-- Set buton opacity to 1 when hovered -->
+                                                        <Style.Triggers>
+                                                            <Trigger Property="IsMouseOver" Value="True">
+                                                                <Setter Property="Opacity" Value="1"/>
+                                                            </Trigger>
+                                                        </Style.Triggers>
+
+                                                    </Style>
+                                                </Button.Style>
+                                            </Button>
+
+                                        </Grid>
+
+                                        <!-- Triggers for open/remove link button visibility -->
+                                        <Border.Triggers>
+
+                                            <!-- Enables button visibility when the mouse enters the border -->
+                                            <EventTrigger RoutedEvent="Border.MouseEnter">
+                                                <BeginStoryboard>
+                                                    <Storyboard>
+
+                                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="OpenLinkButton" Storyboard.TargetProperty="Visibility">
+                                                            <DiscreteObjectKeyFrame KeyTime="0:0:0" Value="{x:Static Visibility.Visible}"/>
+                                                        </ObjectAnimationUsingKeyFrames>
+
+                                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="RemoveLinkButton" Storyboard.TargetProperty="Visibility">
+                                                            <DiscreteObjectKeyFrame KeyTime="0:0:0" Value="{x:Static Visibility.Visible}"/>
+                                                        </ObjectAnimationUsingKeyFrames>
+
+                                                    </Storyboard>
+                                                </BeginStoryboard>
+                                            </EventTrigger>
+
+                                            <!-- Disables button visibility when the mouse leaves the border -->
+                                            <EventTrigger RoutedEvent="Border.MouseLeave">
+                                                <BeginStoryboard>
+                                                    <Storyboard>
+
+                                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="OpenLinkButton" Storyboard.TargetProperty="Visibility">
+                                                            <DiscreteObjectKeyFrame KeyTime="0:0:0" Value="{x:Static Visibility.Collapsed}"/>
+                                                        </ObjectAnimationUsingKeyFrames>
+
+                                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="RemoveLinkButton" Storyboard.TargetProperty="Visibility">
+                                                            <DiscreteObjectKeyFrame KeyTime="0:0:0" Value="{x:Static Visibility.Collapsed}"/>
+                                                        </ObjectAnimationUsingKeyFrames>
+
+                                                    </Storyboard>
+                                                </BeginStoryboard>
+                                            </EventTrigger>
+
+                                        </Border.Triggers>
+
                                     </Border>
 
-                                    <!-- Timestamp item Rounded Border -->
+                                    <!-- Timestamp rounded border -->
                                     <Border Grid.Column="1" Background="#23313F" CornerRadius="12" Margin="3" Padding="8">
                                         <TextBlock Text="{Binding TimeStamp}" Grid.Column="1" HorizontalAlignment="Center" FontSize="13.5" TextWrapping="NoWrap" />
                                     </Border>
-
-                                    <!-- Open Link Button -->
-                                    <Button Grid.Column="2" x:Name="OpenLinkButton" FontFamily="Segoe MDL2 Assets" Content="" FontSize="14" ToolTip="Open Link"
-                                        Background="Transparent" Foreground="White" Visibility="Hidden" Opacity="0.35" BorderBrush="{x:Null}" BorderThickness="0" Padding="0" Cursor="Hand" Focusable="False"
-                                        Command="{Binding DataContext.OpenLinkCommand, RelativeSource={RelativeSource AncestorType=ListView}}" 
-                                        CommandParameter="{Binding}">
-
-                                        <Button.Style>
-                                            <Style TargetType="Button">
-                                                <Setter Property="Template">
-                                                    <Setter.Value>
-                                                        <ControlTemplate TargetType="Button">
-                                                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                                                        </ControlTemplate>
-                                                    </Setter.Value>
-                                                </Setter>
-                                            </Style>
-                                        </Button.Style>
-                                    </Button>
-
-                                    <!-- Remove Link Button -->
-                                    <Button Grid.Column="3" x:Name="RemoveLinkButton" FontFamily="Segoe MDL2 Assets" Content="" FontSize="14" ToolTip="Remove Link"
-                                        Background="Transparent" Foreground="White" Visibility="Hidden" Opacity="0.35" BorderBrush="{x:Null}" BorderThickness="0" Padding="0" Cursor="Hand" Focusable="False"
-                                        Command="{Binding DataContext.RemoveFromListCommand, RelativeSource={RelativeSource AncestorType=ListView}}" 
-                                        CommandParameter="{Binding}">
-
-                                        <Button.Style>
-                                            <Style TargetType="Button">
-                                                <Setter Property="Template">
-                                                    <Setter.Value>
-                                                        <ControlTemplate TargetType="Button">
-                                                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                                                        </ControlTemplate>
-                                                    </Setter.Value>
-                                                </Setter>
-                                            </Style>
-                                        </Button.Style>
-                                    </Button>
-
-                                    <Grid.Triggers>
-                                        <EventTrigger RoutedEvent="Grid.MouseEnter">
-                                            <BeginStoryboard>
-                                                <Storyboard>
-                                                    
-                                                    <ObjectAnimationUsingKeyFrames Storyboard.TargetName="OpenLinkButton" Storyboard.TargetProperty="Visibility">
-                                                        <DiscreteObjectKeyFrame KeyTime="0:0:0" Value="{x:Static Visibility.Visible}"/>
-                                                    </ObjectAnimationUsingKeyFrames>
-
-                                                    <ObjectAnimationUsingKeyFrames Storyboard.TargetName="RemoveLinkButton" Storyboard.TargetProperty="Visibility">
-                                                        <DiscreteObjectKeyFrame KeyTime="0:0:0" Value="{x:Static Visibility.Visible}"/>
-                                                    </ObjectAnimationUsingKeyFrames>
-                                                
-                                                </Storyboard>
-                                            </BeginStoryboard>
-                                        </EventTrigger>
-
-                                        <EventTrigger RoutedEvent="Grid.MouseLeave">
-                                            <BeginStoryboard>
-                                                <Storyboard>
-                                                    
-                                                    <ObjectAnimationUsingKeyFrames Storyboard.TargetName="OpenLinkButton" Storyboard.TargetProperty="Visibility">
-                                                        <DiscreteObjectKeyFrame KeyTime="0:0:0" Value="{x:Static Visibility.Collapsed}"/>
-                                                    </ObjectAnimationUsingKeyFrames>
-
-                                                    <ObjectAnimationUsingKeyFrames Storyboard.TargetName="RemoveLinkButton" Storyboard.TargetProperty="Visibility">
-                                                        <DiscreteObjectKeyFrame KeyTime="0:0:0" Value="{x:Static Visibility.Collapsed}"/>
-                                                    </ObjectAnimationUsingKeyFrames>
-
-                                                </Storyboard>
-                                            </BeginStoryboard>
-                                        </EventTrigger>
-                                        
-                                    </Grid.Triggers>
 
                                 </Grid>
                             </DataTemplate>
@@ -174,7 +211,7 @@
             </Grid>
         </Border>
 
-        <!-- Drag Link Overlay  -->
+        <!-- Drag link overlay  -->
         <Border Name="DragOverlay" CornerRadius="12" Background="DarkBlue" BorderBrush="Gray" Visibility="Collapsed" BorderThickness="0.3" Padding="0">
             
         </Border>
