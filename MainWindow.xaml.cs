@@ -117,6 +117,12 @@ public partial class MainWindow : Window
         }
     }
 
+    private void FocusBorder(object sender, MouseButtonEventArgs e) {
+        //FrameworkElement borderElement = (FrameworkElement)sender;
+        //FocusManager.SetFocusedElement(FocusManager.GetFocusScope(borderElement), null);
+        Keyboard.ClearFocus();
+    }
+
     /*private void Window_DragOver(object sender, DragEventArgs e) {
         DragOverlay.Visibility = Visibility.Visible;
     }

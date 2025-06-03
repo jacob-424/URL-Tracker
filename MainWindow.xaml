@@ -26,7 +26,7 @@
     <Grid>
         
         <!-- Main Ui -->
-        <Border CornerRadius="12" Background="#2c3e50" BorderBrush="Gray" BorderThickness="0.5"  Padding="0">
+        <Border CornerRadius="12" Background="#2c3e50" BorderBrush="Gray" BorderThickness="0.5" Focusable="True" MouseDown="FocusBorder" Padding="0">
             <Grid ShowGridLines="False">
 
                 <Grid.RowDefinitions>
@@ -205,12 +205,26 @@
                                     <!-- Timestamp rounded border -->
                                     <Border Grid.Column="1" Background="#23313F" CornerRadius="12" Margin="3" Padding="8">
                                         <Grid>
-                                            <TextBlock Text="{Binding TimeStamp}" Grid.Column="1" HorizontalAlignment="Center" FontSize="13.5" Cursor="IBeam" TextWrapping="NoWrap"
+                                            <!-- <TextBlock Text="{Binding TimeStamp}" Grid.Column="1" HorizontalAlignment="Center" FontSize="13.5" Cursor="IBeam" TextWrapping="NoWrap"
                                                 Visibility="{Binding IsEditing, Converter={StaticResource InverseBoolToVisibilityConverter}}" 
-                                                MouseDown="TextBlock_MouseDown" />
+                                                MouseDown="TextBlock_MouseDown" /> -->
 
                                             <TextBox Text="{Binding TimeStamp}" Grid.Column="1" HorizontalAlignment="Center" FontSize="13.5" TextWrapping="NoWrap"
-                                                Background="Transparent" BorderBrush="Transparent" Foreground="White"/>
+                                                Background="Transparent" BorderBrush="Transparent" Foreground="White">
+
+                                                <TextBox.Style>
+                                                    <Style TargetType="TextBox">
+                                                        <Setter Property="Template">
+                                                            <Setter.Value>
+                                                                <ControlTemplate TargetType="TextBox">
+                                                                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                                </ControlTemplate>
+                                                            </Setter.Value>
+                                                        </Setter>
+                                                    </Style>
+                                                </TextBox.Style>
+
+                                            </TextBox>
 
                                         </Grid>
                                     </Border>
