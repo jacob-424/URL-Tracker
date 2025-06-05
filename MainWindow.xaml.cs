@@ -15,6 +15,7 @@ namespace Tracker;
 
 public partial class MainWindow : Window
 {
+    private bool IsDeleting = false;
     
     public MainWindow()
     {
@@ -117,10 +118,28 @@ public partial class MainWindow : Window
         }
     }
 
+    // Implements focusing on the main window border
+    /* By default, you cannot focus on a border. This function implements border
+     * focusing so that the LostFocus event will fire when clicking on it.*/
     private void FocusBorder(object sender, MouseButtonEventArgs e) {
-        //FrameworkElement borderElement = (FrameworkElement)sender;
-        //FocusManager.SetFocusedElement(FocusManager.GetFocusScope(borderElement), null);
-        Keyboard.ClearFocus();
+        FrameworkElement borderElement = (FrameworkElement)sender; // Get the border object
+
+        Keyboard.ClearFocus(); // Clear keyboard focus
+        FocusManager.SetFocusedElement(FocusManager.GetFocusScope(borderElement), null); // Set logical focus to border    
+    }
+
+    // Prevents the user from typing anything except numbers and ":" into the timestamp text box
+    private void Timestamp_PreviewTextInput(object sender, TextCompositionEventArgs e) {
+        if (!char.IsDigit(e.Text, 0) && e.Text != ":") {
+            /* When e.Handled is marked true, future events on the route will not fire */
+            e.Handled = true;
+        }
+    }
+
+    // Saves links when the timestamp textbox loses focus
+    private void Timestamp_LostFocus(object sender, RoutedEventArgs e)
+    {
+        LinkTracker.SaveAllLinks();
     }
 
     /*private void Window_DragOver(object sender, DragEventArgs e) {

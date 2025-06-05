@@ -79,19 +79,19 @@ namespace Tracker.Models
                 string[] parts = line.Split(Delimiter); // Separate each element of the CSV
 
                 // Create and add the new link to the collection
-                Link link = new Link() { Url = parts[0], Title = parts[1], TimeStamp = TimeSpan.Parse(parts[2]) };
+                Link link = new Link() { Url = parts[0], Title = parts[1], TimestampText = parts[2]  /*TimeStamp = TimeSpan.Parse(parts[2])*/ };
                 AddLink(link, false);
             }
         }
 
         // Overwrites the CSV file with all current links in the collection
-        private static void SaveAllLinks() { 
+        internal static void SaveAllLinks() { 
 
             // Using automatically closes the file when reader goes out of scope
             using StreamWriter writer = new StreamWriter(FilePath, false);
 
             // Save the current links to the file
-            for (int i = 0; i < Links.Count; i++) {
+            for (int i = Links.Count - 1; i >= 0; i--) {
                 string line = Links[i].Url + Delimiter + Links[i].Title + Delimiter + Links[i].TimeStamp.ToString();
                 writer.WriteLine(line);
             }
@@ -105,5 +105,6 @@ namespace Tracker.Models
             string line = link.Url + Delimiter + link.Title + Delimiter + link.TimeStamp.ToString();
             writer.WriteLine(line);
         }
+
     }
 }

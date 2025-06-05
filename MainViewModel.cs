@@ -15,10 +15,11 @@ using Tracker.Commands;
 using Tracker.Models;
 using HtmlAgilityPack;
 using System.Security.Policy;
+using System.ComponentModel;
 
 namespace Tracker
 {
-    public class MainViewModel
+    public class MainViewModel /*: IDataErrorInfo*/
     {
         // Creates a new reference to the collection of links so it can be binded to the ListView
         public ObservableCollection<Link> Links { get; } = LinkTracker.GetLinks();
@@ -31,12 +32,13 @@ namespace Tracker
         public ICommand AddToListCommand { get; set; } // Adds a new link to the ListView
         public ICommand RemoveFromListCommand { get; } // Removes a link from the ListView
         public ICommand OpenLinkCommand { get; } // Opens the links url after a button click
+
         public event Action<string>? DuplicatedLink;
 
         public MainViewModel()
         {
             AddToListCommand = new RelayCommand(AddToList, CanAddToList);
-            RemoveFromListCommand = new RelayCommand(RemoveFromList, CanRemoveFromList);    
+            RemoveFromListCommand = new RelayCommand(RemoveFromList, CanRemoveFromList);
             OpenLinkCommand = new RelayCommand(OpenLink, CanOpenLink);
         }
 
@@ -160,10 +162,11 @@ namespace Tracker
             }
 
             // Add the link, display an error if it's a duplicate
-            if (!LinkTracker.AddLink(new Link() { Url = url, Title = title, TimeStamp = new TimeSpan(0) }, true))
+            if (!LinkTracker.AddLink(new Link() { Url = url, Title = title, TimestampText = "0" /*TimeStamp = new TimeSpan(0)*/ }, true))
             {
                 DuplicatedLink?.Invoke("Duplicate Link");
             }
         }
+
     }
 }

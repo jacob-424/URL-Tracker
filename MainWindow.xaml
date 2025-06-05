@@ -4,7 +4,6 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Tracker"
-        xmlns:conv="clr-namespace:Tracker.Converters"
         xmlns:Models="clr-namespace:Tracker.Models"
         mc:Ignorable="d"
         Title="Tracker" 
@@ -17,11 +16,6 @@
         Drop="Window_Drop">
         <!-- DragOver="Window_DragOver"
         DragLeave="Window_DragLeave" -->
-
-    <Window.Resources>
-        <conv:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter" />
-
-    </Window.Resources>
 
     <Grid>
         
@@ -205,25 +199,11 @@
                                     <!-- Timestamp rounded border -->
                                     <Border Grid.Column="1" Background="#23313F" CornerRadius="12" Margin="3" Padding="8">
                                         <Grid>
-                                            <!-- <TextBlock Text="{Binding TimeStamp}" Grid.Column="1" HorizontalAlignment="Center" FontSize="13.5" Cursor="IBeam" TextWrapping="NoWrap"
-                                                Visibility="{Binding IsEditing, Converter={StaticResource InverseBoolToVisibilityConverter}}" 
-                                                MouseDown="TextBlock_MouseDown" /> -->
-
-                                            <TextBox Text="{Binding TimeStamp}" Grid.Column="1" HorizontalAlignment="Center" FontSize="13.5" TextWrapping="NoWrap"
-                                                Background="Transparent" BorderBrush="Transparent" Foreground="White">
-
-                                                <TextBox.Style>
-                                                    <Style TargetType="TextBox">
-                                                        <Setter Property="Template">
-                                                            <Setter.Value>
-                                                                <ControlTemplate TargetType="TextBox">
-                                                                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                                                                </ControlTemplate>
-                                                            </Setter.Value>
-                                                        </Setter>
-                                                    </Style>
-                                                </TextBox.Style>
-
+                                            
+                                            <!-- Timestamp Textbox -->
+                                            <TextBox Text="{Binding TimestampText}" Grid.Column="1" HorizontalAlignment="Center" FontSize="13.5" TextWrapping="NoWrap"
+                                                Background="Transparent" BorderBrush="Transparent" Foreground="White" MaxLength="8"
+                                                PreviewTextInput="Timestamp_PreviewTextInput" LostFocus="Timestamp_LostFocus" >
                                             </TextBox>
 
                                         </Grid>
