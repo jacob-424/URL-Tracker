@@ -19,7 +19,7 @@ using System.ComponentModel;
 
 namespace Tracker
 {
-    public class MainViewModel /*: IDataErrorInfo*/
+    public class MainViewModel
     {
         // Creates a new reference to the collection of links so it can be binded to the ListView
         public ObservableCollection<Link> Links { get; } = LinkTracker.GetLinks();
@@ -34,12 +34,19 @@ namespace Tracker
         public ICommand OpenLinkCommand { get; } // Opens the links url after a button click
 
         public event Action<string>? DuplicatedLink;
+        public event PropertyChangedEventHandler PropertyChanged;
 
         public MainViewModel()
         {
             AddToListCommand = new RelayCommand(AddToList, CanAddToList);
             RemoveFromListCommand = new RelayCommand(RemoveFromList, CanRemoveFromList);
             OpenLinkCommand = new RelayCommand(OpenLink, CanOpenLink);
+
+            // TODO: learn this. Executes whenever the link collection changes
+            Links.CollectionChanged += (s, e) =>
+            {
+                OnPropertyChanged("LinkCount");
+            };
         }
 
         // Checks if we should add to the list
@@ -79,11 +86,11 @@ namespace Tracker
             string url = link.Url;
 
             // Check if the URL is a youtube or twitch link, then add the timestamp to the end of the url
-            if (url.Contains("youtube"))
+            if (url.Contains("youtube") && link.TimeStamp != TimeSpan.Zero)
             {
                 url += "&t=" + (int)link.TimeStamp.TotalSeconds + "s";
             }
-            else if (url.Contains("twitch"))
+            else if (url.Contains("twitch") && link.TimeStamp != TimeSpan.Zero)
             {
                 if (url.Contains('?'))
                 {
@@ -157,6 +164,8 @@ namespace Tracker
                     }
                 }
 
+                if (dashIndex == -1) { return; }
+
                 // Cut off the title at the last '-'
                 title = title.Remove(dashIndex).Trim();
             }
@@ -168,5 +177,13 @@ namespace Tracker
             }
         }
 
+        // Returns the current number of Links
+        internal int LinkCount() {
+            return Links.Count;
+        }
+
+        protected void OnPropertyChanged(string name) {
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
+        }
     }
 }

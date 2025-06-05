@@ -1,4 +1,5 @@
-﻿using System.Text;
+﻿using System.ComponentModel;
+using System.Text;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
@@ -15,7 +16,6 @@ namespace Tracker;
 
 public partial class MainWindow : Window
 {
-    private bool IsDeleting = false;
     
     public MainWindow()
     {
@@ -42,7 +42,10 @@ public partial class MainWindow : Window
             MessageBox.Show(message);
         };
 
+        mainViewModel.PropertyChanged += ViewModel_PropertyChanged;
+
         LinkTracker.Load();
+        SetDefaultHeight();
     }
 
     // Clicking and dragging to move window
@@ -140,6 +143,46 @@ public partial class MainWindow : Window
     private void Timestamp_LostFocus(object sender, RoutedEventArgs e)
     {
         LinkTracker.SaveAllLinks();
+    }
+
+    // Executes when property changes occur in the viewmodel
+    private void ViewModel_PropertyChanged(object sender, PropertyChangedEventArgs e) {
+        // Check if the property that changed was LinkCount
+        if (e.PropertyName == "LinkCount") {
+            UpdateHeight();
+        }
+    }
+
+    // Manages the height and max height of the window
+    private void UpdateHeight() {
+        if (DataContext is MainViewModel mainViewModel) {
+            int numOfLinks = mainViewModel.LinkCount();
+
+            // Prevents the window from resizing too small when the number of links is 0
+            if (numOfLinks < 1) { numOfLinks = 1; }
+
+            // Calcuate max height. 28 -> top border, numOfLinks * 42.96 -> link item height, 8 -> bottom border
+            MaxHeight = 28 + numOfLinks * 42.96 + 8;
+
+            // Make the current height match the max height when the number of links is 3 or less
+            if (numOfLinks <= 3) {
+                // TODO: Learn this. this is AI code needed to stop crashes when going from 2 to 3 links
+                Dispatcher.BeginInvoke(new Action(() =>
+                {
+                    Height = MaxHeight;
+                }), System.Windows.Threading.DispatcherPriority.Background);
+            }
+        }
+    }
+
+    // Default window height when the program launches
+    private void SetDefaultHeight() {
+        if (DataContext is MainViewModel mainViewModel) {
+            // Limit the number of links shown intitially when the window opens to be <= 3
+            int numOfLinks = Math.Clamp(mainViewModel.LinkCount(), 1, 3);
+            // Calcuate height. 28 -> top border, numOfLinks * 42.96 -> link item height, 8 -> bottom border
+            Height = 28 + numOfLinks * 42.96 + 8;
+        }
     }
 
     /*private void Window_DragOver(object sender, DragEventArgs e) {
