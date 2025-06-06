@@ -1,22 +1,23 @@
 ﻿using System.ComponentModel;
-using System.Text;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
 using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
 using System.Windows.Shell;
 using Tracker.Models;
+
+/* Windows forms is needed for minimizing to system tray.
+ * Because of overlapping names between System.Windows and
+ * System.Windows.Forms, need to sometimes specifiy which.
+ * ex: System.Windows.MessageBox instead of System.Windows.Forms.MessageBox */
+using System.Windows.Forms;
+using System.Drawing;
 
 namespace Tracker;
 
 public partial class MainWindow : Window
 {
-    
+    private NotifyIcon TrayIcon;
+
     public MainWindow()
     {
         InitializeComponent();
@@ -39,20 +40,52 @@ public partial class MainWindow : Window
         // TODO: Learn events and event subscription and lambdas
         mainViewModel.DuplicatedLink += message =>
         {
-            MessageBox.Show(message);
+            System.Windows.MessageBox.Show(message);
         };
 
         mainViewModel.PropertyChanged += ViewModel_PropertyChanged;
 
         LinkTracker.Load();
         SetDefaultHeight();
+
+        ShowInTaskbar = false;
+        this.Loaded += (s, e) => {
+            
+        };
+
+        TrayIcon = new NotifyIcon
+        {
+            Icon = new Icon("Resources/icon.ico"),
+            Visible = true,
+            Text = "Tracker"
+        };
+
+        TrayIcon.ContextMenuStrip = new ContextMenuStrip();
+        TrayIcon.ContextMenuStrip.Items.Add("Show", null, (s, e) => ShowApp());
+        TrayIcon.ContextMenuStrip.Items.Add("Minimize", null, (s, e) => MinimizeApp());
+        TrayIcon.ContextMenuStrip.Items.Add("Exit", null, (s, e) => ExitApp());
+        TrayIcon.Click += (s, e) => ShowApp();
+    }
+
+    private void MinimizeApp() {
+        Hide();
+    }
+
+    private void ExitApp() {
+        System.Windows.Application.Current.Shutdown();
+    }
+
+    private void ShowApp() {
+        Show();
+        WindowState = WindowState.Normal;
+        Activate();
     }
 
     // Clicking and dragging to move window
     private void dragClick(object sender, MouseButtonEventArgs e)
     {
         // Current mouse pos relative to the top border
-        Point mousePos = e.GetPosition(Top);
+        System.Windows.Point mousePos = e.GetPosition(Top);
         
         // Check if the mouse is within the top border
         if (mousePos.X >= 0 && mousePos.X <= Top.ActualWidth && mousePos.Y >= 0 && mousePos.Y <= Top.ActualHeight) {
@@ -68,11 +101,11 @@ public partial class MainWindow : Window
         if (LinkListView.SelectedItem == null) { return; }
 
         // Get the UI container for the selected link
-        var itemContainer = LinkListView.ItemContainerGenerator.ContainerFromItem(LinkListView.SelectedItem) as ListViewItem;
+        var itemContainer = LinkListView.ItemContainerGenerator.ContainerFromItem(LinkListView.SelectedItem) as System.Windows.Controls.ListViewItem;
         if (itemContainer == null) { return; }
 
         // Get mouse position relative to the links UI container
-        Point mousePos = e.GetPosition(itemContainer);
+        System.Windows.Point mousePos = e.GetPosition(itemContainer);
 
         // Return if the mouse is not hovering over the selected link
         if (!(mousePos.X >= 0 && mousePos.X <= itemContainer.ActualWidth && mousePos.Y >= 0 && mousePos.Y <= itemContainer.ActualHeight)) {
@@ -104,14 +137,14 @@ public partial class MainWindow : Window
     }
 
     // TODO: add link validation using a CheckIfLink function
-    private void Window_Drop(object sender, DragEventArgs e) {
+    private void Window_Drop(object sender, System.Windows.DragEventArgs e) {
         string url = "";
 
         DragOverlay.Visibility = Visibility.Collapsed;
 
         // Get the url from the dropped link
-        if (e.Data.GetDataPresent(DataFormats.Text)) {
-            url = (string)e.Data.GetData(DataFormats.Text);
+        if (e.Data.GetDataPresent(System.Windows.DataFormats.Text)) {
+            url = (string)e.Data.GetData(System.Windows.DataFormats.Text);
         }
 
         // Checks if DataContext is set to a MainViewModel object, if it is, then assign it to mainViewModel
@@ -162,7 +195,7 @@ public partial class MainWindow : Window
             if (numOfLinks < 1) { numOfLinks = 1; }
 
             // Calcuate max height. 28 -> top border, numOfLinks * 42.96 -> link item height, 8 -> bottom border
-            MaxHeight = 28 + numOfLinks * 42.96 + 8;
+            MaxHeight = 28 + numOfLinks * 40.29 + 8;
 
             // Make the current height match the max height when the number of links is 3 or less
             if (numOfLinks <= 3) {
@@ -181,7 +214,7 @@ public partial class MainWindow : Window
             // Limit the number of links shown intitially when the window opens to be <= 3
             int numOfLinks = Math.Clamp(mainViewModel.LinkCount(), 1, 3);
             // Calcuate height. 28 -> top border, numOfLinks * 42.96 -> link item height, 8 -> bottom border
-            Height = 28 + numOfLinks * 42.96 + 8;
+            Height = 28 + numOfLinks * 40.29 + 8;
         }
     }
 

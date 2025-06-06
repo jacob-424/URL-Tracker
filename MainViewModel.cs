@@ -1,20 +1,8 @@
-﻿using System;
-using System.CodeDom;
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using System.IO;
-using System.Linq;
-using System.Net;
-using System.Net.Http;
-using System.Text;
-using System.Text.RegularExpressions;
-using System.Threading.Tasks;
-using System.Windows;
+﻿using System.Collections.ObjectModel;
 using System.Windows.Input;
 using Tracker.Commands;
 using Tracker.Models;
 using HtmlAgilityPack;
-using System.Security.Policy;
 using System.ComponentModel;
 
 namespace Tracker
@@ -110,7 +98,7 @@ namespace Tracker
         // Retrieves the title of the video/vod from the url and adds the new Link to the list
         internal void ProcessUrl(string url) {
             HtmlWeb web = new HtmlWeb();
-            HtmlDocument doc = web.Load(url); // Load HTML from url
+            HtmlAgilityPack.HtmlDocument doc = web.Load(url); // Load HTML from url
             HtmlNode? titleNode = null; // Node representing the title
             string title = ""; // Title text
 
@@ -122,7 +110,7 @@ namespace Tracker
                 // Display an error if there was no title found
                 if (titleNode == null)
                 {
-                    MessageBox.Show("Null youtube node");
+                    System.Windows.MessageBox.Show("Null youtube node");
                 }
 
                 // Get the text of the title node
@@ -146,7 +134,7 @@ namespace Tracker
                 // Display an error if there was no title found
                 if (titleNode == null)
                 {
-                    MessageBox.Show("Null twitch node");
+                    System.Windows.MessageBox.Show("Null twitch node");
                 }
 
                 // Gets the 'content' attribute of the property og:title. 'content' contains the vod title
