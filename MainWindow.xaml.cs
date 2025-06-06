@@ -73,6 +73,7 @@ public partial class MainWindow : Window
 
     // Closes the app
     private void ExitApp() {
+        LinkTracker.SaveAllLinks();
         System.Windows.Application.Current.Shutdown();
     }
 

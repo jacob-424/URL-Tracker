@@ -1,12 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
+﻿using System.Collections.ObjectModel;
 using System.IO;
-using System.Linq;
-using System.Numerics;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows;
 
 namespace Tracker.Models
 {
@@ -15,7 +8,10 @@ namespace Tracker.Models
         // List of all current links
         private static ObservableCollection<Link> Links = new ObservableCollection<Link>();
 
-        private static string FilePath = "C:\\Users\\Jacob\\source\\repos\\Tracker\\Glorp.txt"; // Save file
+        //private static string FilePath = "C:\\Users\\Jacob\\source\\repos\\Tracker\\Glorp.txt"; // Non-published save file path
+
+        private static string FolderPath = Path.Combine(AppContext.BaseDirectory, "Save");
+        private static string FilePath = Path.Combine(FolderPath, "Glorp.txt"); // Save file path for published version
         private static char Delimiter = ',';
 
         internal static ObservableCollection<Link> GetLinks() {
@@ -66,6 +62,7 @@ namespace Tracker.Models
 
             // Create the file if it doesn't exist
             if (!File.Exists(FilePath)) {
+                Directory.CreateDirectory(FolderPath);
                 FileStream file = File.Create(FilePath);
                 file.Close();
             }

@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace Tracker.Models
+﻿namespace Tracker.Models
 {
     public class Link
     {
@@ -12,6 +6,7 @@ namespace Tracker.Models
         public TimeSpan TimeStamp { get; set; }
         public string Title { get; set; } = "";
 
+        // String representation of the link's timestamp
         public string TimestampText
         {
             get { return TimeStamp.ToString(); }
