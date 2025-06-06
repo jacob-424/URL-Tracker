@@ -46,13 +46,11 @@ public partial class MainWindow : Window
         mainViewModel.PropertyChanged += ViewModel_PropertyChanged;
 
         LinkTracker.Load();
-        SetDefaultHeight();
+        SetDefaultHeight(); // Initialize with default window height
 
         ShowInTaskbar = false;
-        this.Loaded += (s, e) => {
-            
-        };
 
+        // System tray icon
         TrayIcon = new NotifyIcon
         {
             Icon = new Icon("Resources/icon.ico"),
@@ -60,21 +58,25 @@ public partial class MainWindow : Window
             Text = "Tracker"
         };
 
+        // Right click menu for tray icon
         TrayIcon.ContextMenuStrip = new ContextMenuStrip();
         TrayIcon.ContextMenuStrip.Items.Add("Show", null, (s, e) => ShowApp());
         TrayIcon.ContextMenuStrip.Items.Add("Minimize", null, (s, e) => MinimizeApp());
         TrayIcon.ContextMenuStrip.Items.Add("Exit", null, (s, e) => ExitApp());
-        TrayIcon.Click += (s, e) => ShowApp();
+        TrayIcon.Click += (s, e) => ShowApp(); // Execute ShowApp() when the user left clicks the icon
     }
 
+    // Minimizes the app
     private void MinimizeApp() {
         Hide();
     }
 
+    // Closes the app
     private void ExitApp() {
         System.Windows.Application.Current.Shutdown();
     }
 
+    // Restores the app from minimized
     private void ShowApp() {
         Show();
         WindowState = WindowState.Normal;
