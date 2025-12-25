@@ -4,6 +4,7 @@ using Tracker.Commands;
 using Tracker.Models;
 using HtmlAgilityPack;
 using System.ComponentModel;
+using System.Diagnostics;
 
 namespace Tracker
 {
@@ -30,17 +31,11 @@ namespace Tracker
             RemoveFromListCommand = new RelayCommand(RemoveFromList, CanRemoveFromList);
             OpenLinkCommand = new RelayCommand(OpenLink, CanOpenLink);
 
-            // TODO: learn this. Executes whenever the link collection changes
+            // Executes whenever the link collection changes
             Links.CollectionChanged += (s, e) =>
             {
                 OnPropertyChanged("LinkCount");
             };
-        }
-
-        // Checks if we should add to the list
-        private bool CanAddToList(object obj)
-        {
-            return true;
         }
 
         // Adds a new link to the list
@@ -55,16 +50,19 @@ namespace Tracker
             }
         }
 
-        private bool CanRemoveFromList(object obj) {
+        private bool CanAddToList(object obj)
+        {
             return true;
         }
 
+        // Removes a link from the list
         private void RemoveFromList(object obj) {
             Link link = (Link)obj;
             LinkTracker.RemoveLink(link);
         }
 
-        private bool CanOpenLink(object obj) {
+        private bool CanRemoveFromList(object obj)
+        {
             return true;
         }
 
@@ -95,67 +93,76 @@ namespace Tracker
             System.Diagnostics.Process.Start(sInfo);
         }
 
+        private bool CanOpenLink(object obj)
+        {
+            return true;
+        }
+
         // Retrieves the title of the video/vod from the url and adds the new Link to the list
         internal void ProcessUrl(string url) {
-            HtmlWeb web = new HtmlWeb();
-            HtmlAgilityPack.HtmlDocument doc = web.Load(url); // Load HTML from url
-            HtmlNode? titleNode = null; // Node representing the title
+            url = NormalizeURL(url);
             string title = ""; // Title text
-
-            if (url.ToLower().Contains("youtube"))
+            string xpath = "";
+            HtmlWeb web = new HtmlWeb()
             {
-                // Gets a node representing the title
-                titleNode = doc.DocumentNode.SelectSingleNode("//head/title");
+                UserAgent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"
+            };
 
-                // Display an error if there was no title found
-                if (titleNode == null)
-                {
-                    System.Windows.MessageBox.Show("Null youtube node");
-                }
-
-                // Get the text of the title node
-                title = titleNode.InnerText;
-                title = title.Replace("- YouTube", "").Trim();
+            if (url.ToLower().Contains("twitch")) 
+            { 
+                // Most consistent path for finding twitch vod titles
+                xpath = "//meta[@property=\"og:title\"]"; 
             }
-            else if (url.ToLower().Contains("twitch")) {
-                
-                /* Initial request to twitch does not send the full HTML with the vod title,
-                    so need to wait 500 miliseconds and request the page again */
+            else xpath = "//head/title"; // General path for most websites
+
+            HtmlAgilityPack.HtmlDocument doc = web.Load(url); // Load HTML from url
+            HtmlNode? titleNode = doc.DocumentNode.SelectSingleNode(xpath);
+
+            // Check if the initial request succeeded, if not, wait 500ms and try again
+            if (string.IsNullOrWhiteSpace(titleNode.InnerText))
+            {
                 Thread.Sleep(500);
                 doc = web.Load(url);
+                titleNode = doc.DocumentNode.SelectSingleNode(xpath);
+            }
 
-                // Gets a node representing the stream vod title
-                /* Right clicked and viewed page source on twitch, then found the property og:title which
-                    contains the vod title. SelectSingleNode will parse for this property and return a node
-                    that represents it. There are other things that contain the title like, 'title' and 'twitter:title',
-                    but they return null more often than og:title */
-                titleNode = doc.DocumentNode.SelectSingleNode("//meta[@property=\"og:title\"]");
-                
-                // Display an error if there was no title found
-                if (titleNode == null)
+            // Get title
+            if (string.IsNullOrWhiteSpace(titleNode.InnerText))
+            {
+                // Get twitch vod title
+                if (url.ToLower().Contains("twitch"))
                 {
-                    System.Windows.MessageBox.Show("Null twitch node");
-                }
+                    // Gets the 'content' attribute of the property og:title which contains the vod title
+                    title = titleNode.GetAttributeValue("content", "default value");
 
-                // Gets the 'content' attribute of the property og:title. 'content' contains the vod title
-                title = titleNode.GetAttributeValue("content", "default value");
-
-                /* Each vod title ends with '- username on Twitch', this loop finds the index of the
-                    last '-' that occurs in the title */
-                int dashIndex = -1;
-                for (int i = title.Length - 1; i >= 0; i--)
-                {
-                    // Check if a dash is found
-                    if (title[i] == '-') {
-                        dashIndex = i;
-                        break;
+                    /* Each vod title ends with '- username on Twitch', this loop finds the index of the
+                        last '-' that occurs in the title */
+                    int dashIndex = -1;
+                    for (int i = title.Length - 1; i >= 0; i--)
+                    {
+                        // Check if a dash is found
+                        if (title[i] == '-')
+                        {
+                            dashIndex = i;
+                            break;
+                        }
                     }
+
+                    if (dashIndex == -1) { return; }
+
+                    // Cut off the title at the last '-'
+                    title = title.Remove(dashIndex).Trim();
                 }
-
-                if (dashIndex == -1) { return; }
-
-                // Cut off the title at the last '-'
-                title = title.Remove(dashIndex).Trim();
+                else title = url; // Could not find title tag text and not a twitch link, so use the url for the title
+            }
+            else {
+                // Get youtube video title
+                if (url.ToLower().Contains("youtube")) 
+                {
+                    title = titleNode.InnerText;
+                    title = title.Replace("- YouTube", "").Trim();
+                }
+                else title = titleNode.InnerText; // Get regular website title
             }
 
             // Add the link, display an error if it's a duplicate
@@ -163,6 +170,18 @@ namespace Tracker
             {
                 DuplicatedLink?.Invoke("Duplicate Link");
             }
+        }
+
+        // Trims whitespace and ensures URL scheme is present
+        private static string NormalizeURL(string url) {
+            url.Trim();
+
+            // Add https if it's not there
+            if (!url.StartsWith("https://")) {
+                url = "https://" + url;
+            }
+
+            return url;
         }
 
         // Returns the current number of Links

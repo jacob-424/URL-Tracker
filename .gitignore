@@ -363,5 +363,4 @@ MigrationBackup/
 FodyWeavers.xsd
 
 # My ignore files
-Glorp.txt
-Resources/
+SavedLinks.txt

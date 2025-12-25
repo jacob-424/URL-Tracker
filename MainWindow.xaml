@@ -19,7 +19,7 @@
 
     <Grid>
         
-        <!-- Main Ui -->
+        <!-- Main UI -->
         <Border CornerRadius="12" Background="#2c3e50" BorderBrush="Gray" BorderThickness="0.5" Focusable="True" MouseDown="FocusBorder" Padding="0">
             <Grid ShowGridLines="False">
 
@@ -39,7 +39,7 @@
                     </Grid.ColumnDefinitions>
 
                     <Label Grid.Row="0" Grid.Column="0" Content="Title" FontSize="13" Margin="14,0" VerticalAlignment="Center" HorizontalAlignment="Left" Foreground="White" />
-                    <Label Grid.Row="0" Grid.Column="1" Content="URL" FontSize="13" Margin="8,0" VerticalAlignment="Center" HorizontalAlignment="Left" Foreground="White" />
+                    <Label Grid.Row="0" Grid.Column="1" Content="Time" FontSize="13" Margin="8,0" VerticalAlignment="Center" HorizontalAlignment="Left" Foreground="White" />
                 </Grid>
 
                 <Grid Grid.Row="1">

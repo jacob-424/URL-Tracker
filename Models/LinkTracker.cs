@@ -8,10 +8,10 @@ namespace Tracker.Models
         // List of all current links
         private static ObservableCollection<Link> Links = new ObservableCollection<Link>();
 
-        //private static string FilePath = "C:\\Users\\Jacob\\source\\repos\\Tracker\\Glorp.txt"; // Non-published save file path
+        //private static string FilePath = "C:\\Users\\Jacob\\source\\repos\\Tracker\\SavedLinks.txt"; // Non-published save file path
 
         private static string FolderPath = Path.Combine(AppContext.BaseDirectory, "Save");
-        private static string FilePath = Path.Combine(FolderPath, "Glorp.txt"); // Save file path for published version
+        private static string FilePath = Path.Combine(FolderPath, "SavedLinks.txt"); // Save file path for published version
         private static char Delimiter = ',';
 
         internal static ObservableCollection<Link> GetLinks() {

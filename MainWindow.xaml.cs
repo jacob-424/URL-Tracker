@@ -5,6 +5,8 @@ using System.Windows.Input;
 using System.Windows.Shell;
 using Tracker.Models;
 
+using System.Diagnostics;
+
 /* Windows forms is needed for minimizing to system tray.
  * Because of overlapping names between System.Windows and
  * System.Windows.Forms, need to sometimes specifiy which.
